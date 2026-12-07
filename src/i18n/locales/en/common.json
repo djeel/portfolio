@@ -188,15 +188,15 @@
       ]
     },
     "mcsounds": {
-      "tagline": "A fast, static web player to explore, search, and listen to every Minecraft Java Edition sound.",
+      "tagline": "Every Minecraft Java Edition sound, searchable and playable in the browser.",
       "category": "Tool · Frontend",
       "role": "Design · Development",
-      "description": "A static web app that lets you explore, search, and play every Minecraft Java Edition sound directly from Mojang's servers — no audio is committed or redistributed.",
-      "context": "Minecraft has hundreds of unique sounds, but there's no good way to browse them outside the game. MC Sounds solves that: instant search with relevance ranking, category filtering, favorites, and a floating player with queue management — all running entirely client-side with zero backend.",
-      "challenge": "Minecraft's audio is copyrighted by Mojang and must not be redistributed. The app had to stream audio directly from Mojang's content-addressed asset system without ever storing or serving .ogg files, while still feeling fast and responsive with hundreds of sounds.",
+      "description": "A static web app that plays every Minecraft Java Edition sound straight from Mojang's servers. Type a few letters and the match starts playing, filter by category, pin favorites, and queue tracks in a floating player. No account, no backend, no audio files stored anywhere.",
+      "context": "Minecraft ships hundreds of sounds, yet outside the game there was no decent way to browse them. I wanted the fastest possible answer to a simple question: what does this sound like. Instant search with relevance ranking, category filters, and a queue-based player cover the rest.",
+      "challenge": "Mojang's audio stays Mojang's property, so redistributing files was out. The app resolves each sound name to a SHA-1 hash at build time, then streams the matching file from Mojang's content-addressed CDN at click time. Staying fast with hundreds of entries meant virtualizing the grid and keeping every filter client-side.",
       "decisions": {
         "zeroBackend": "Zero backend, 100% static",
-        "zeroBackendDetail": "The entire app is a static build — no server, no database. Sound metadata is a pre-generated manifest mapping names to SHA-1 hashes, resolved at runtime to Mojang's CDN URLs.",
+        "zeroBackendDetail": "The entire app is a static build with no server and no database. Sound metadata is a pre-generated manifest mapping names to SHA-1 hashes, resolved at runtime to Mojang's CDN URLs.",
         "mojangAssets": "Mojang's asset system",
         "mojangAssetsDetail": "Instead of committing copyrighted audio, the app uses Mojang's official content-addressed storage. Each sound hash maps to a URL on resources.download.minecraft.net, streamed through an audio element.",
         "virtualizedGrid": "Virtualized grid + instant search",
@@ -204,10 +204,10 @@
         "floatingPlayer": "Floating player with queue",
         "floatingPlayerDetail": "A persistent player bar with play/pause, next/previous, loop, seek, and minimize. Users can build queues, reorder by selecting, or \"Play all\" from any context."
       },
-      "results": "Fully deployed on Vercel. Instant search, floating player with queue, persistent favorites, light/dark theme, and download for any sound. GitHub Actions workflow for automated deployment.",
+      "results": "Live on Vercel with instant search, a queue-based floating player, persistent favorites, light and dark themes, and per-sound downloads. Deploys through GitHub Actions with zero servers to babysit.",
       "learnings": [
-        "Working around copyright constraints (no audio redistribution) forced a creative architecture that ended up being simpler and more deployable than a backend approach.",
-        "Virtualized lists are essential when rendering hundreds of items — without react-window, the grid would choke on initial render."
+        "A legal constraint shaped the architecture: streaming from the official CDN removed storage, bandwidth, and hosting costs in one move.",
+        "Virtualized rendering is what makes hundreds of rows feel instant. Without it the grid stumbles on first paint."
       ]
     },
     "kime": {
