@@ -122,6 +122,29 @@
         "Construire à cette échelle seul nécessite une gestion impitoyable de la portée et la discipline de livrer quelque chose d'imparfait."
       ]
     },
+    "loud": {
+      "tagline": "Le streaming live avec moins d'une seconde de délai, en sous-marque de Murmur.",
+      "category": "Live · Streaming · Temps réel",
+      "role": "Design · Développement · Architecture",
+      "description": "Une plateforme de live façon Twitch, en sous-marque de Murmur : passer en direct en un clic, toucher les spectateurs en moins d'une seconde de l'objectif à l'écran, garder le meilleur moment en clip d'un tap, et rediffuser vers plusieurs plateformes à la fois.",
+      "context": "J'ai construit Murmur autour des salons vocaux en me demandant à quoi ressemblerait la vidéo live avec la même obsession pour la latence et l'équité. Loud est cette réponse : un produit de streaming sur SFU où les petites chaînes ont une vraie chance d'être découvertes, et où les modérateurs emportent leurs outils au lieu de rester scotchés à un tableau de bord.",
+      "challenge": "La vidéo live en moins d'une seconde obéit à d'autres règles que le chat vocal. Chaque relais ajoute du délai, le transcodage brûle du budget, et la découverte récompense d'habitude les plus gros. J'ai gardé le chemin court avec WebRTC via un SFU LiveKit, sans détour HLS, fixé la part créateur à 95/5, et conçu une modération utilisable depuis un téléphone dans une poche.",
+      "decisions": {
+        "livekit": "SFU LiveKit pour la vidéo sub-seconde",
+        "livekitDetail": "WebRTC de bout en bout via une unité de transfert sélectif. Pas de transmuxage vers HLS, pas de tampon de dix secondes. Ce que la caméra capte arrive sur les écrans en moins d'une seconde.",
+        "fairDiscovery": "Une découverte qui ignore la taille",
+        "fairDiscoveryDetail": "Le classement mélange temps de regard, vie du chat et nouveauté plutôt que le nombre brut d'abonnés, pour qu'un premier stream puisse surgir à côté d'une chaîne installée. Les nouvelles chaînes ont une vraie place au lieu d'une note de bas de page.",
+        "portableMod": "Une modération qui voyage",
+        "portableModDetail": "Exclusions, bannissements et mode lent partent d'une vue mobile compacte, avec la même traçabilité que sur desktop. Un modo sur un event peut agir en quelques secondes sans chercher un portable.",
+        "clipsMulti": "Clips en un tap et multistream",
+        "clipsMultiDetail": "Les spectateurs figent un moment en clip partageable d'un tap, pendant que les créateurs poussent le même flux vers plusieurs plateformes à la fois. Les deux passent par le même pipeline, sans ajouter de délai au salon principal."
+      },
+      "results": "Version qui tourne en 2026 : lecture en moins d'une seconde sur de vrais réseaux, clips en un tap, sortie multistream, et un partage 95/5 appliqué là où les paiements partent plutôt que promis dans un billet de blog.",
+      "learnings": [
+        "La latence est une fonctionnalité à part entière : chaque proxy et chaque tampon retiré compte plus que n'importe quel habillage de lecteur.",
+        "L'équité demande des mécanismes, pas des slogans. La découverte ne change que quand la formule de classement change."
+      ]
+    },
     "undercover": {
       "tagline": "Un jeu de déduction sociale multijoueur en temps réel pour le navigateur.",
       "category": "Jeu · Full-stack",

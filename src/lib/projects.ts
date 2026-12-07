@@ -4,7 +4,8 @@ export interface Project {
   category: string; year: string; role: string; color: string
   textColor: string; description: string; context: string
   challenge: string; decisions?: Decision[]; stack: string[]
-  results: string; learnings: string[]; coverImage: string; url?: string
+  results: string; learnings: string[]; coverImage?: string; url?: string
+  archived?: boolean
 }
 
 export const projects: Project[] = [
@@ -34,6 +35,29 @@ export const projects: Project[] = [
     ],
     url: 'https://murmur.pm',
   },
+  {
+    slug: 'loud', number: '02', title: 'Loud',
+    tagline: 'Live streaming with sub-second delay, built as a Murmur offshoot.',
+    category: 'Live · Streaming · Real-time', year: '2026',
+    role: 'Design · Development · Architecture',
+    color: '#851BFF', textColor: '#F7F6F3',
+    description: 'A Twitch-style live platform run as a Murmur sub-brand: go live in one click, reach viewers in under a second from lens to screen, save the best moment as a clip with one tap, and restream to several platforms at once.',
+    context: 'I built Murmur around voice rooms and kept wondering what live video would look like with the same obsession for latency and fairness. Loud is that answer: an SFU-based streaming product where small channels get a fair shot at discovery and moderators carry their tools with them instead of staying chained to a dashboard.',
+    challenge: 'Sub-second live video plays by different rules than voice chat. Each extra hop adds delay, transcoding burns money, and discovery usually rewards whoever is already big. I kept the path short with WebRTC through a LiveKit SFU and no HLS detour, set the creator split at 95/5, and designed moderation to work from a phone in a pocket.',
+    decisions: [
+      { title: 'LiveKit SFU for sub-second video', detail: 'WebRTC from end to end through a selective forwarding unit. No transmuxing to HLS, no ten-second buffer. What the camera captures lands on screens in under a second.' },
+      { title: 'Discovery that ignores size', detail: 'Ranking mixes watch time, chat life, and novelty instead of raw follower counts, so a first stream can surface next to an established one. New channels get a real slot instead of a footnote.' },
+      { title: 'Moderation that travels', detail: 'Timeouts, bans, and slow mode run from a compact mobile view with the same audit trail as desktop. A mod at an event can act in seconds without finding a laptop.' },
+      { title: 'One-tap clips and multistream', detail: 'Viewers freeze a moment into a shareable clip with one tap, while creators push the same feed to several platforms at once. Both ride the same pipeline, so neither adds delay to the main room.' },
+    ],
+    stack: ['Rust', 'Axum', 'SQLx', 'PostgreSQL', 'Redis', 'LiveKit', 'WebRTC', 'React', 'TypeScript', 'Vite'],
+    results: 'Working build in 2026: sub-second playback on real networks, one-tap clipping, multistream out, and the 95/5 split enforced where payouts happen rather than promised in a blog post.',
+    learnings: [
+      'Latency is a feature list of its own: every proxy and buffer you remove matters more than any player skin.',
+      'Fairness needs mechanics, not slogans. Discovery only changes when the ranking formula does.',
+    ],
+  },
+
   {
     slug: 'undercover', coverImage: '/work/undercover-cover.png', number: '02', title: 'Undercover',
     tagline: 'A real-time multiplayer social deduction game for the browser.',
@@ -187,6 +211,9 @@ export const projects: Project[] = [
     url: 'https://orchidblack.vercel.app',
   },
 ]
+
+export const mainProjects = projects.filter((p) => !p.archived)
+export const archivedProjects = projects.filter((p) => p.archived)
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug)
