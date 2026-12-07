@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { projects } from '@/lib/projects'
+import { mainProjects, archivedProjects } from '@/lib/projects'
 import Reveal from './Reveal'
 import { useI18n } from '@/i18n/I18nContext'
 import styles from './SelectedWork.module.css'
@@ -118,7 +118,7 @@ export default function SelectedWork() {
       <Reveal className={styles.inner}>
         <div className={styles.header}>
           <span className={`${styles.sectionLabel} label reveal-up`}>
-            {t.selectedWork.label} {String(projects.length).padStart(2, '0')}
+            {t.selectedWork.label} {String(mainProjects.length).padStart(2, '0')}
           </span>
           <h2 className={styles.title}>
             <span className="reveal-line">
@@ -141,7 +141,7 @@ export default function SelectedWork() {
             previewRef.current?.style.setProperty('--preview-vis', '0')
           }}
         >
-          {projects.map((p, i) => {
+          {mainProjects.map((p, i) => {
             const projectT = t.projects[p.slug as keyof typeof t.projects]
             return (
               <div className={`${styles.rowWrap} reveal-line`} key={p.slug}>
@@ -164,6 +164,30 @@ export default function SelectedWork() {
             )
           })}
         </div>
+
+        <div className={styles.archives}>
+          <span className={`${styles.archivesLabel} label`}>
+            {t.selectedWork.archivesLabel}
+          </span>
+          <span className={styles.archivesNote}>{t.selectedWork.archivesNote}</span>
+          <div className={styles.archivesList}>
+            {archivedProjects.map((p) => {
+              const projectT = t.projects[p.slug as keyof typeof t.projects]
+              return (
+                <Link
+                  key={p.slug}
+                  href={`/${locale}/work/${p.slug}`}
+                  className={styles.archiveItem}
+                >
+                  <span className={styles.archiveName}>{p.title}</span>
+                  <span className={styles.archiveTag}>{projectT.tagline}</span>
+                  <span className={styles.archiveYear}>{p.year}</span>
+                  <span className={styles.archiveArrow} aria-hidden="true">↗</span>
+                </Link>
+              )
+            })}
+          </div>
+        </div>
       </Reveal>
 
       <div
@@ -172,7 +196,7 @@ export default function SelectedWork() {
         aria-hidden="true"
         style={{ '--preview-vis': '0' } as React.CSSProperties}
       >
-        {projects.map((p, i) => (
+        {mainProjects.map((p, i) => (
           <div
             key={p.slug}
             className={styles.previewImg}

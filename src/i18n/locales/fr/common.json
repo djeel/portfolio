@@ -20,7 +20,9 @@
   "selectedWork": {
     "label": "Projets sélectionnés —",
     "titlePart1": "Ce que j'ai",
-    "titlePart2": "construit."
+    "titlePart2": "construit.",
+    "archivesLabel": "Archives",
+    "archivesNote": "Premiers essais, toujours en ligne."
   },
   "approach": {
     "label": "Approche",

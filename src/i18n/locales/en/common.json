@@ -20,7 +20,9 @@
   "selectedWork": {
     "label": "Selected Work —",
     "titlePart1": "Things I've",
-    "titlePart2": "built."
+    "titlePart2": "built.",
+    "archivesLabel": "Archives",
+    "archivesNote": "Earlier experiments, still online."
   },
   "approach": {
     "label": "Approach",
