@@ -254,6 +254,29 @@
         "Le streaming SSE rend l'IA conversationnelle instantanée — l'utilisateur voit les tokens apparaître au fur et à mesure que le modèle les génère, pas après une réponse complète."
       ]
     },
+    "whisp": {
+      "tagline": "La dictée vocale locale pour Linux, dans l'esprit de Superwhisper.",
+      "category": "Outil · Bureau · IA locale",
+      "role": "Design · Développement",
+      "description": "On presse Alt+Espace, on parle, et un texte français propre atterrit dans l'appli active. Enregistrement, transcription avec faster-whisper et reformulation en français via un modèle Ollama local, le tout sans quitter la machine, avec un script d'install qui règle tout en une passe.",
+      "context": "Sur macOS, Superwhisper a rendu la dictée push-to-talk évidente. Sur mon setup Linux avec Hyprland et Wayland, rien n'arrivait à ce niveau, alors j'ai construit l'outil que je voulais : un raccourci global, une petite surcouche, et un pipeline qui n'envoie jamais l'audio vers un cloud.",
+      "challenge": "Wayland ne distribue ni raccourcis globaux ni frappes gratuites. Il a fallu capter Alt+Espace au niveau du compositeur, remettre le texte à la fenêtre active sans casser son état de saisie, et garder la boucle complète (enregistrer, transcrire, reformuler, coller) assez rapide pour servir dix fois par jour.",
+      "decisions": {
+        "globalHotkey": "Alt+Espace sur Wayland et Hyprland",
+        "globalHotkeyDetail": "Une liaison au niveau du compositeur capte le raccourci partout, puis une surcouche minimale affiche l'état d'enregistrement. Relâcher les touches envoie l'audio dans le pipeline et tape le résultat là où le curseur se trouve déjà.",
+        "localStt": "faster-whisper sur la machine",
+        "localSttDetail": "La reconnaissance tourne entièrement hors ligne avec un modèle quantifié. Pas de compte, pas d'audio envoyé à un fournisseur, et une latence stable que le réseau soit là ou non.",
+        "localRewrite": "Reformulation Ollama en français",
+        "localRewriteDetail": "Un modèle local nettoie la transcription brute en français : accords corrigés, ponctuation posée, tics supprimés. Le prompt vise la prose dictée plutôt que la discussion, pour un collage propre dans les mails ou les docs.",
+        "mcpInstall": "12 outils MCP et un script d'install",
+        "mcpInstallDetail": "Une douzaine d'outils MCP exposent la dictée aux agents et aux éditeurs, et un script unique câble raccourci, services et modèles. Une machine neuve passe du clone à la dictée en quelques minutes."
+      },
+      "results": "Mon outil quotidien sous Linux : la dictée dans n'importe quelle appli, un nettoyage du français qui corrige accords et ponctuation, et un script d'install qui pose raccourci et services en une seule passe.",
+      "learnings": [
+        "Un outil utilisé dix fois par jour se joue sur ses 200 dernières millisecondes. Chaque relais retiré se rembourse chaque jour.",
+        "Les modèles locaux suffisent pour nettoyer une dictée dès que le prompt vise la prose plutôt que la conversation."
+      ]
+    },
     "nutrai": {
       "tagline": "Un coach nutrition IA, livré comme un vrai SaaS.",
       "category": "SaaS · IA · Full-stack",

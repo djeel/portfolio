@@ -13,6 +13,7 @@ const decisionKeys: Record<string, string[]> = {
   mcsounds: ['zeroBackend', 'mojangAssets', 'virtualizedGrid', 'floatingPlayer'],
   kime: ['stack', 'progression', 'design'],
   polyagent: ['fastapiSse', 'mcpStdio', 'openaiApi', 'vanillaFrontend'],
+  whisp: ['globalHotkey', 'localStt', 'localRewrite', 'mcpInstall'],
   nutrai: ['demoFirst', 'supabaseRls', 'stripeBilling', 'aiProxy'],
   orchidblack: ['frame', 'halftone', 'noAnimLib', 'variableFont'],
 }

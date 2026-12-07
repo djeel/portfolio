@@ -166,6 +166,29 @@ export const projects: Project[] = [
     url: 'https://github.com/wydii/polyagent',
   },
   {
+    slug: 'whisp', number: '07', title: 'Whisp',
+    tagline: 'Local voice dictation for Linux, in the spirit of Superwhisper.',
+    category: 'Tool · Desktop · Local AI', year: '2026',
+    role: 'Design · Development', color: '#0C3B36', textColor: '#F7F6F3',
+    description: 'Press Alt+Space, speak, and clean French text lands in the focused app. Recording, transcription with faster-whisper, and a French rewrite through a local Ollama model all stay on the machine, stitched together with a one-run install script.',
+    context: 'On macOS, Superwhisper made push-to-talk dictation feel instant. On my Hyprland and Wayland setup on Linux, nothing came close, so I built the tool I wanted: a global hotkey, a small overlay, and a pipeline that never sends audio to a cloud.',
+    challenge: 'Wayland hands out neither global hotkeys nor free keystrokes. I had to catch Alt+Space at the compositor level, hand text to the focused window without wrecking its input state, and keep the full loop (record, transcribe, rewrite, paste) quick enough to use ten times a day.',
+    decisions: [
+      { title: 'Alt+Space on Wayland and Hyprland', detail: 'A compositor-level binding grabs the hotkey everywhere, then a minimal overlay shows recording state. Releasing the keys sends the audio down the pipeline and types the result where the cursor already sits.' },
+      { title: 'faster-whisper on device', detail: 'Speech recognition runs fully offline with a quantized model. No account, no streaming audio to a vendor, and latency that stays flat whether the network is up or not.' },
+      { title: 'Ollama rewrite in French', detail: 'A local model cleans the raw transcript in French: agreements fixed, punctuation placed, filler cut. The prompt targets dictation prose rather than chat, so output pastes cleanly into mail or docs.' },
+      { title: '12 MCP tools and an install script', detail: 'A dozen MCP tools expose dictation actions to agents and editors, and one script wires the hotkey, services, and models. A fresh machine goes from clone to dictating in minutes.' },
+    ],
+    stack: ['Rust', 'faster-whisper', 'Ollama', 'MCP', 'Wayland', 'Hyprland'],
+    results: 'My daily driver on Linux: dictation in any app, French cleanup that fixes agreements and punctuation, and an install script that sets up hotkey and services in a single run.',
+    learnings: [
+      'A tool you use ten times a day lives or dies on its last 200 milliseconds. Every hop I removed paid back daily.',
+      'Local models are good enough for dictation cleanup once the prompt targets prose instead of conversation.',
+    ],
+    url: 'https://github.com/djeel/whisp',
+  },
+
+  {
     slug: 'nutrai', coverImage: '/work/nutrai-cover.png', number: '07', title: 'NutrAI',
     tagline: 'An AI nutrition coach, shipped as a real SaaS.',
     category: 'SaaS · AI · Full-stack', year: '2026',
