@@ -142,22 +142,26 @@
       ]
     },
     "gangui": {
-      "tagline": "Une présence web pour une communauté de jeu Minecraft.",
+      "tagline": "Le site d'une communauté Minecraft, reconstruit comme un produit moderne.",
       "category": "Communauté · Web",
       "role": "Design · Développement",
-      "description": "Un site web pour le serveur communautaire Minecraft Gangui Network — donner à une communauté de jeu active une page d'accueil web qui correspond à leur identité.",
-      "context": "Les communautés de jeu vivent et meurent par leur présence. Gangui Network avait besoin d'une page d'accueil web propre et ciblée — pas un modèle de gaming générique.",
-      "challenge": "Capturer l'identité d'une communauté spécifique sans tomber dans l'esthétique générique des sites de gaming.",
+      "description": "J'ai reconstruit le site Gangui Network de zéro avec Next.js 16 et React 19 : pages bilingues FR/EN, connexion membres, sections animées, et un visualiseur 3D qui affiche les skins des joueurs directement dans le navigateur.",
+      "context": "Gangui Network est une communauté Minecraft vivante, avec sa propre identité et des joueurs qui consultent le site chaque semaine. Les anciennes pages ne suivaient plus, alors je suis reparti sur une base saine : App Router, tokens Tailwind v4, et deux langues dès le premier commit.",
+      "challenge": "Un site communautaire parle à deux publics à la fois. Les nouveaux doivent comprendre le serveur en moins d'une minute, pendant que les habitués reviennent pour les news, le règlement et les events. Il fallait servir les deux sans ralentir le premier affichage ni tomber dans les clichés gaming.",
       "decisions": {
-        "vanilla": "Stack vanilla",
-        "vanillaDetail": "HTML, CSS, JavaScript — pas de framework. Le site est principalement statique avec une interactivité légère. Ajouter un outil de build aurait été un surcoût sans bénéfice.",
-        "community": "Design communautaire d'abord",
-        "communityDetail": "Les couleurs et le ton ont été dérivés de l'identité communautaire, pas d'un modèle de gaming générique. Chaque choix visuel a été validé par rapport à leur branding existant."
+        "appRouter": "App Router Next.js 16",
+        "appRouterDetail": "Les composants serveur portent les pages statiques, les îlots clients gardent l'interactivité. L'auth passe par next-auth, l'accès aux données reste derrière des server actions, et vitest couvre la logique qui casse en silence.",
+        "intl": "Bilingue FR/EN avec next-intl",
+        "intlDetail": "Chaque route existe en français et en anglais, avec des layouts partagés et des métadonnées localisées. Traduire au fil de la construction a gardé les deux versions honnêtes au lieu d'en laisser une pourrir.",
+        "skinViewer": "Visualiseur 3D avec skinview3d",
+        "skinViewerDetail": "Les joueurs inspectent les skins dans le navigateur, avec rotation et zoom, rendus sur canvas à un rythme fluide. Un petit moment ludique qui colle au public Minecraft.",
+        "motion": "Mouvement avec GSAP et Lenis",
+        "motionDetail": "Les révélations au scroll tournent sur GSAP, le défilement doux sur Lenis, le tout désactivé si l'utilisateur préfère réduire les animations. L'animation reste décorative, rien d'important ne se cache derrière."
       },
-      "results": "En ligne sur gangui.eu. Activement utilisé par la communauté.",
+      "results": "En ligne sur gangui.eu. Les deux langues indexées, la connexion membres qui marche, le visualiseur stable à 60 images par seconde sur desktop, et des tests au vert dans la CI.",
       "learnings": [
-        "Concevoir pour une communauté signifie comprendre leur culture d'abord, puis la traduire visuellement.",
-        "Les contraintes (stack simple, vrais utilisateurs) sont productives — elles forcent des décisions ciblées."
+        "Reconstruire a été plus rapide que rafistoler : une base saine avec des conventions actuelles avance plus vite que les vieilles pages traînées de force.",
+        "Un petit moment interactif, comme le visualiseur de skins, fait plus pour l'identité qu'une pleine page d'illustrations génériques."
       ]
     },
     "mcsounds": {

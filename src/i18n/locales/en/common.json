@@ -142,22 +142,26 @@
       ]
     },
     "gangui": {
-      "tagline": "A web presence for a Minecraft gaming community.",
+      "tagline": "The website of a Minecraft community, rebuilt as a modern product.",
       "category": "Community · Web",
       "role": "Design · Development",
-      "description": "A website for the Gangui Network Minecraft community server — giving an active gaming community a web home that matches their identity.",
-      "context": "Gaming communities live and die by their presence. Gangui Network needed a clean, focused web home — not a generic gaming template.",
-      "challenge": "Capturing the identity of a specific community without falling into generic gaming-website aesthetics.",
+      "description": "I rebuilt the Gangui Network site from scratch with Next.js 16 and React 19: bilingual FR/EN pages, member login, animated sections, and a 3D skin viewer that renders player skins directly in the browser.",
+      "context": "Gangui Network is a live Minecraft community with its own identity and real players checking the site every week. The old pages no longer matched that energy, so I started over on a clean base: App Router, Tailwind v4 design tokens, and two languages from the first commit.",
+      "challenge": "A community site speaks to two crowds at once. Newcomers need to grasp the server in under a minute, while regulars come back for news, rules, and events. I had to serve both without slowing first paint or falling back on generic gaming tropes.",
       "decisions": {
-        "vanilla": "Vanilla stack",
-        "vanillaDetail": "HTML, CSS, JavaScript — no framework. The site is mostly static with light interactivity. Adding a build tool would have been overhead without benefit.",
-        "community": "Community-first design",
-        "communityDetail": "Colors and tone were derived from the community identity, not from a generic gaming template. Every visual choice was validated against their existing branding."
+        "appRouter": "Next.js 16 App Router",
+        "appRouterDetail": "Server components carry the static pages while interactive parts stay in client islands. Auth runs through next-auth, data access hides behind server actions, and vitest covers the logic that tends to break quietly.",
+        "intl": "Bilingual FR/EN with next-intl",
+        "intlDetail": "Every route exists in French and English with shared layouts and locale-aware metadata. Translating as I built kept both versions honest instead of letting one rot.",
+        "skinViewer": "3D skin viewer with skinview3d",
+        "skinViewerDetail": "Players can inspect skins in the browser with rotate and zoom, rendered on canvas at a smooth frame rate. It gives the site a toy-like moment that fits a Minecraft audience.",
+        "motion": "Motion with GSAP and Lenis",
+        "motionDetail": "Scroll-driven reveals run on GSAP, smooth scrolling on Lenis, both disabled when the user prefers reduced motion. Animation stays decorative so nothing important hides behind it."
       },
-      "results": "Live at gangui.eu. Actively used by the community.",
+      "results": "Live at gangui.eu. Both languages indexed, member login working, the viewer steady at 60 fps on desktop, and tests green in CI.",
       "learnings": [
-        "Designing for a community means understanding their culture first, then translating it visually.",
-        "Constraints (simple stack, real users) are productive — they force focused decisions."
+        "Rebuilding beat patching: a clean base with current conventions moved faster than dragging the old pages forward.",
+        "A small interactive moment, like the skin viewer, does more for identity than a full page of generic art."
       ]
     },
     "mcsounds": {

@@ -8,7 +8,7 @@ import styles from './work.module.css'
 const decisionKeys: Record<string, string[]> = {
   murmur: ['rust', 'solidjs', 'postgresRedis', 'webrtc', 'e2ee'],
   undercover: ['fastapi', 'react'],
-  gangui: ['vanilla', 'community'],
+  gangui: ['appRouter', 'intl', 'skinViewer', 'motion'],
   mcsounds: ['zeroBackend', 'mojangAssets', 'virtualizedGrid', 'floatingPlayer'],
   kime: ['stack', 'progression', 'design'],
   polyagent: ['fastapiSse', 'mcpStdio', 'openaiApi', 'vanillaFrontend'],
