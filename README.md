@@ -1,69 +1,68 @@
-# djeel — Portfolio
+<div align="center">
 
-Personal portfolio of djeel, a Product-minded Creative Developer based in France.
+# portfolio
 
-**Live:** [djeel.org](https://djeel.org) <!-- update with actual URL -->
+**The work, presented like it matters.**
 
-## Stack
+Personal portfolio of djeel, a product-minded creative developer based in France. Live at [djeel.org](https://djeel.org). Fully static, hand-crafted, no UI library.
 
-- **Framework** — Next.js 15 (App Router, SSG)
-- **Language** — TypeScript
-- **Styling** — CSS Modules + CSS Custom Properties
-- **Animations** — GSAP (dynamic import, SSR-safe)
-- **Smooth scroll** — Lenis
-- **Fonts** — Syne (display) · JetBrains Mono (code labels)
-- **Deployment** — Vercel
+![Next.js](https://img.shields.io/badge/Next.js-App%20Router%20SSG-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-7C3AED?style=flat-square)
+![GSAP](https://img.shields.io/badge/GSAP-animations-7C3AED?style=flat-square)
+![Lenis](https://img.shields.io/badge/Lenis-smooth%20scroll-7C3AED?style=flat-square)
 
-## Features
+[Why portfolio](#why-portfolio) · [What it does](#what-it-does) · [Install](#install) · [How it works](#how-it-works) · [Configuration](#configuration) · [Known limits](#known-limits)
 
-- Light / dark theme with zero flash on load (anti-FOUC inline script + `localStorage`)
-- Editorial case study pages for each project (`/work/[slug]`)
-- Smooth scroll via Lenis RAF loop
-- GSAP stagger reveal on hero (race-condition safe)
-- Fully static build — no server-side runtime required
+**English** · [Français](README.fr.md)
 
-## Project Structure
+</div>
 
-```
-src/
-├── app/
-│   ├── layout.tsx          # Root layout, fonts, anti-FOUC script
-│   ├── page.tsx            # Homepage (Hero + SelectedWork + Approach)
-│   ├── about/page.tsx      # About page
-│   ├── contact/page.tsx    # Contact page
-│   └── work/[slug]/        # Dynamic case study pages (SSG)
-├── components/
-│   ├── Nav.tsx             # Fixed nav with scroll detection + theme toggle
-│   ├── Hero.tsx            # GSAP stagger reveal
-│   ├── SelectedWork.tsx    # Hover-preview project list
-│   ├── Approach.tsx        # Process section
-│   ├── Footer.tsx
-│   ├── ThemeToggle.tsx     # Light/dark toggle
-│   └── LenisProvider.tsx   # Smooth scroll context
-├── lib/
-│   └── projects.ts         # Project data (Murmur, Undercover, Gangui)
-└── app/globals.css         # Design tokens, typography, resets
-```
+---
 
-## Getting Started
+## Why portfolio
+
+A portfolio is a proof of taste. This one makes its point with restraint: editorial case studies, typography doing the heavy lifting (Syne for display, JetBrains Mono for code labels), and motion as progressive enhancement, never a requirement.
+
+## What it does
+
+- **Editorial case studies**: one page per project at `/work/[slug]`, statically generated.
+- **Selected work list** with hover previews on the homepage (Hero + SelectedWork + Approach).
+- **Light / dark theme** with zero flash on load: anti-FOUC inline script plus `localStorage`.
+- **Smooth scroll** via Lenis RAF loop, **GSAP stagger reveal** on the hero, race-condition safe.
+- **About and contact** pages, fixed nav with scroll detection and theme toggle.
+- **Fully static build**: no server-side runtime required.
+
+## Install
 
 ```bash
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Build
-
-```bash
+npm run dev     # next dev --turbopack, http://localhost:3000
 npm run build
 npm start
+npm run lint
 ```
 
-## Design Decisions
+## How it works
 
-- **No Tailwind** — full control via CSS custom properties and CSS Modules
-- **No UI library** — every component is hand-crafted
-- **SSG only** — `generateStaticParams` for all dynamic routes; no server at runtime
-- **Dynamic GSAP import** — avoids SSR bundle bloat; animations are purely progressive enhancement
+```
+src/lib/projects.ts (project data) > src/app (layout, home, about, contact, work/[slug])
+  > src/components (Nav, Hero, SelectedWork, Approach, Footer, ThemeToggle, LenisProvider)
+  > static HTML (generateStaticParams for every dynamic route)
+```
+
+Design decisions, on purpose:
+
+- **No Tailwind**: full control via CSS custom properties and CSS Modules (`src/app/globals.css` holds the design tokens).
+- **No UI library**: every component is hand-crafted.
+- **SSG only**: no server at runtime.
+- **Dynamic GSAP import**: SSR-safe, avoids bundle bloat, animations are purely progressive enhancement.
+- Image qualities pinned in `next.config.ts`: 85 for parallax covers, 75 for previews.
+
+## Configuration
+
+No environment variables. Content lives in `src/lib/projects.ts`, design tokens in `src/app/globals.css`, i18n in `src/i18n`. Deployment assets sit in `deploy/`, the site deploys on Vercel.
+
+## Known limits
+
+- Static by design: new projects mean editing `projects.ts` and rebuilding.
+- Animations need JavaScript, content does not.
